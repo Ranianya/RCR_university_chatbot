@@ -1,0 +1,5 @@
+sentence-transformers
+numpy
+langchain-core
+langchain-text-splitters
+pytest
