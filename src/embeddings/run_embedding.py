@@ -11,11 +11,13 @@ if str(SRC_PATH) not in sys.path:
 
 from ingestion.document_loader import load_documents
 from ingestion.chunker import split_documents
+from ingestion.metadata_manager import enrich_chunks
 from embedding_model import EmbeddingGenerator
 
 
 OUTPUT_PATH = PROJECT_ROOT / "data" / "embeddings.jsonl"
 CORPUS_PATH = PROJECT_ROOT / "corpus" / "documents"
+METADATA_PATH = PROJECT_ROOT / "corpus" / "metadata.csv"
 
 
 def main():
@@ -45,6 +47,9 @@ def main():
         chunk.metadata["chunk_id"] = (
             f"{document_id}_chunk_{chunk_index}"
         )
+
+    # Part 2: attach metadata.csv information to each chunk
+    chunks = enrich_chunks(chunks, documents, METADATA_PATH)
 
     print(f"\nTotal chunks: {len(chunks)}")
 
